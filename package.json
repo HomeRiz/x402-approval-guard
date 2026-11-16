@@ -1,10 +1,21 @@
 {
   "name": "x402-approval-guard",
-  "version": "1.0.0",
-  "description": "Guard AI-agent ERC20 approvals via contract-guard (x402) before signing.",
+  "version": "2.0.0",
+  "description": "Fail-closed pre-signing gate for AI-agent ERC20 approve() calls: amount policy, EOA-spender check, allowance read, and a contract-guard spender risk check over x402.",
   "type": "module",
+  "main": "index.mjs",
+  "exports": "./index.mjs",
   "bin": { "approval-guard": "./index.mjs" },
-  "scripts": { "start": "node index.mjs" },
+  "scripts": {
+    "start": "node index.mjs",
+    "test": "node --test test/"
+  },
+  "engines": { "node": ">=18" },
   "license": "MIT",
-  "dependencies": { "viem": "^2.21.0", "x402-fetch": "^1.2.0" }
+  "repository": "github:eltociear/x402-approval-guard",
+  "dependencies": {
+    "@x402/evm": "~2.31.0",
+    "@x402/fetch": "~2.31.0",
+    "viem": "^2.21.0"
+  }
 }

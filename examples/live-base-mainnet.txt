@@ -1,0 +1,108 @@
+# Live runs on Base mainnet, 2026-11-16 (node v26.8.1)
+# token=USDC 0x8335...2913  owner=0x3304E22DDaa22bCdC5fCa2269b418046aE7b566A
+
+## Free checks only (LOCAL_ONLY=1)
+== 0x000000000022D473030F116dDEE9F6B43aC78BA3 100000000
+{
+  "allow": true,
+  "reasons": [],
+  "warnings": [
+    "contract-guard spender check skipped (no payerKey); decision is based on local checks only"
+  ],
+  "checks": {
+    "amount": "100000000",
+    "unlimited": false,
+    "spenderIsContract": true,
+    "currentAllowance": "0",
+    "symbol": "USDC",
+    "decimals": 6
+  }
+}
+
+ALLOW: approve() may be signed
+exit=0
+== 0x000000000022D473030F116dDEE9F6B43aC78BA3 max
+{
+  "allow": false,
+  "reasons": [
+    "UNLIMITED approval requested: the spender could move the owner's entire balance, now and in the future. Approve only the amount this action needs."
+  ],
+  "warnings": [],
+  "checks": {
+    "amount": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+    "unlimited": true,
+    "spenderIsContract": true,
+    "currentAllowance": "0",
+    "symbol": "USDC",
+    "decimals": 6
+  }
+}
+
+BLOCK: do NOT sign approve()
+exit=2
+== 0x2222222222222222222222222222222222222222 100000000
+{
+  "allow": false,
+  "reasons": [
+    "spender 0x2222222222222222222222222222222222222222 has no bytecode (EOA). Legitimate spenders are contracts; approving an EOA is the common phishing pattern."
+  ],
+  "warnings": [],
+  "checks": {
+    "amount": "100000000",
+    "unlimited": false,
+    "spenderIsContract": false,
+    "currentAllowance": "0",
+    "symbol": "USDC",
+    "decimals": 6
+  }
+}
+
+BLOCK: do NOT sign approve()
+exit=2
+
+## Full run incl. paid contract-guard check ($0.005 USDC via x402 v2) — spender = Permit2, amount = 100 USDC
+{
+  "allow": true,
+  "reasons": [],
+  "warnings": [
+    "contract-guard rates spender caution: Proceed only with a small amount or after a human review; keep approvals exact, not unlimited."
+  ],
+  "checks": {
+    "amount": "100000000",
+    "unlimited": false,
+    "spenderIsContract": true,
+    "currentAllowance": "0",
+    "symbol": "USDC",
+    "decimals": 6,
+    "spenderRisk": {
+      "verdict": "caution",
+      "risk_level": "MEDIUM",
+      "action": "Proceed only with a small amount or after a human review; keep approvals exact, not unlimited.",
+      "flags": [
+        "No standard ERC20 metadata (symbol/decimals) — non-standard token or a non-token contract; verify intent before approving/swapping."
+      ]
+    }
+  }
+}
+
+ALLOW: approve() may be signed
+
+## Same full run, but payer wallet holds 0 USDC -> x402 settle fails -> guard fails closed
+{
+  "allow": false,
+  "reasons": [
+    "contract-guard check failed, refusing (fail closed): contract-guard HTTP 402: {\"x402Version\":2,\"error\":\"Facilitator verify failed (400): {\\\"invalidMessage\\\":\\\"contract call failed: unable to call contract: execution reverted\\\",\\\"invalidReason\\\":\\\"insufficient_funds\\\",\\\"isValid\\"
+  ],
+  "warnings": [],
+  "checks": {
+    "amount": "100000000",
+    "unlimited": false,
+    "spenderIsContract": true,
+    "currentAllowance": "0",
+    "symbol": "USDC",
+    "decimals": 6
+  }
+}
+
+BLOCK: do NOT sign approve()
+exit=2
