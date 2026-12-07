@@ -106,3 +106,14 @@ ALLOW: approve() may be signed
 
 BLOCK: do NOT sign approve()
 exit=2
+
+================================================================================
+v3 (2026-12-08): free default path, no X402_PAYER_KEY, no LOCAL_ONLY, Base mainnet
+================================================================================
+$ approval-guard 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913 0x1111111111111111111111111111111111111111 0x000000000022D473030F116dDEE9F6B43aC78BA3 100000000 base
+  allow: true, checks.trustedSpender: "Uniswap Permit2", spenderIsContract: true, currentAllowance: "0"
+ALLOW: approve() may be signed            (exit 0, no x402 payment made)
+
+$ approval-guard 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913 0x1111111111111111111111111111111111111111 0x2626664c2603336E57B271c5C0b26F421741e481 100000000 base
+  allow: false, reason: spender is not in the trusted-spender list and no payerKey was given ...
+BLOCK: do NOT sign approve()              (exit 2)

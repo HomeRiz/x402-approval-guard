@@ -1,14 +1,14 @@
 {
   "name": "x402-approval-guard",
-  "version": "2.0.0",
-  "description": "Fail-closed pre-signing gate for AI-agent ERC20 approve() calls: amount policy, EOA-spender check, allowance read, and a contract-guard spender risk check over x402.",
+  "version": "3.0.0",
+  "description": "Fail-closed pre-signing gate for AI-agent token approvals (ERC20 approve/increaseAllowance, setApprovalForAll, Permit2, EIP-2612/DAI permits): hard amount and time limits, EOA-spender check, free trusted-spender list, optional contract-guard risk check over x402.",
   "type": "module",
   "main": "index.mjs",
   "exports": "./index.mjs",
   "bin": { "approval-guard": "./index.mjs" },
   "scripts": {
     "start": "node index.mjs",
-    "test": "node --test test/"
+    "test": "node --test test/*.test.mjs"
   },
   "engines": { "node": ">=18" },
   "license": "MIT",
